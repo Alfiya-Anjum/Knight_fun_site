@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Knight of the Meadow</title>
+<meta name="description" content="A scroll-driven tale of an iron knight, a butterfly, and a meadow at golden hour.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚜️</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ LOADER ============ -->
+<div id="loader" aria-live="polite">
+  <svg class="loader-crest" viewBox="0 0 100 120" aria-hidden="true">
+    <path d="M50 4 L92 18 V58 C92 86 72 106 50 116 C28 106 8 86 8 58 V18 Z" fill="none" stroke="currentColor" stroke-width="2.5"/>
+    <path d="M50 30 C44 40 36 44 36 54 C36 62 44 66 50 60 C56 66 64 62 64 54 C64 44 56 40 50 30 Z M50 60 V88 M40 74 H60" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>
+  <p class="loader-title">Summoning the Knight</p>
+  <div class="loader-bar"><span id="loaderFill"></span></div>
+  <p class="loader-pct" id="loaderPct">0%</p>
+</div>
+
+<!-- ambient golden motes -->
+<canvas id="motes" aria-hidden="true"></canvas>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <a href="#top" class="brand"><span class="fleur">⚜</span> The Knight of the Meadow</a>
+  <nav>
+    <a href="#tale">The Tale</a>
+    <a href="#code">The Code</a>
+    <a href="#oath">The Oath</a>
+  </nav>
+</header>
+
+<!-- sword scroll progress -->
+<div class="sword-progress" aria-hidden="true">
+  <svg viewBox="0 0 30 220">
+    <defs>
+      <linearGradient id="bladeGold" x1="0" x2="1">
+        <stop offset="0" stop-color="#8a6a2c"/>
+        <stop offset=".5" stop-color="#fbe7b0"/>
+        <stop offset="1" stop-color="#9b7733"/>
+      </linearGradient>
+      <clipPath id="bladeClip"><rect id="bladeFill" x="0" y="44" width="30" height="0"/></clipPath>
+    </defs>
+    <circle cx="15" cy="7" r="5" class="hilt"/>
+    <rect x="12.5" y="12" width="5" height="22" rx="1.5" class="hilt"/>
+    <path d="M2 36 Q15 30 28 36 L28 41 Q15 37 2 41 Z" class="hilt"/>
+    <polygon points="10,44 20,44 19,196 15,214 11,196" class="blade-empty"/>
+    <polygon points="10,44 20,44 19,196 15,214 11,196" fill="url(#bladeGold)" clip-path="url(#bladeClip)"/>
+  </svg>
+</div>
+
+<main id="top">
+
+<!-- ============ THE TALE (scroll-scrubbed video) ============ -->
+<section id="tale" class="tale">
+  <div class="stage">
+    <canvas id="frameCanvas" aria-label="A crowned knight in a flower meadow, animated as you scroll"></canvas>
+    <!-- intro title -->
+    <div class="intro" data-from="0" data-to="0.07" data-hold-start>
+      <p class="eyebrow">A tale told in iron &amp; petals</p>
+      <h1>The Knight<br><span>of the Meadow</span></h1>
+      <div class="scroll-hint"><span>Scroll to awaken him</span><i></i></div>
+    </div>
+
+    <!-- chapters -->
+    <article class="chapter" data-from="0.09" data-to="0.24">
+      <p class="numeral">Canto I</p>
+      <h2>The Iron Crown</h2>
+      <p>Beneath a crown of hammered iron sleeps a heart that has weathered a hundred winters of war. The crown is heavy. He wears it still.</p>
+    </article>
+
+    <article class="chapter right" data-from="0.27" data-to="0.44">
+      <p class="numeral">Canto II</p>
+      <h2>The Gentle Visitor</h2>
+      <p>A butterfly, bolder than any foe, lands upon the gauntlet that once broke shields. He does not move. For the first time in years, he does not need to.</p>
+    </article>
+
+    <article class="chapter" data-from="0.47" data-to="0.63">
+      <p class="numeral">Canto III</p>
+      <h2>The Meadow of Peace</h2>
+      <p>Around him the field blooms in rose and violet. The battle that was fought here is long forgotten by the flowers — and that is their mercy.</p>
+    </article>
+
+    <article class="chapter right" data-from="0.66" data-to="0.82">
+      <p class="numeral">Canto IV</p>
+      <h2>The Resting Blade</h2>
+      <p>His sword stands planted in the earth, a cross against the sunset. Not surrendered. Only resting. A blade is most honourable when it is not drawn.</p>
+    </article>
+
+    <article class="chapter" data-from="0.85" data-to="1.01" data-hold-end>
+      <p class="numeral">Canto V</p>
+      <h2>The Castle Beyond</h2>
+      <p>On the far hill, the spires of home catch the last of the light. The road is long. But a knight who has learned to be still is never truly lost.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ THE CODE ============ -->
+<section id="code" class="code">
+  <div class="section-head reveal">
+    <p class="eyebrow">Carved above the hearth of every hall</p>
+    <h2>The Code of the Meadow Knight</h2>
+    <div class="divider" aria-hidden="true"><span></span>⚜<span></span></div>
+  </div>
+
+  <div class="virtues">
+    <div class="virtue reveal">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 L40 10 V24 C40 34 33 41 24 44 C15 41 8 34 8 24 V10 Z"/><path d="M24 14 V34 M16 22 H32"/></svg>
+      <h3>Valour</h3>
+      <p>Stand where others flee — and know that true courage is also choosing not to strike.</p>
+    </div>
+    <div class="virtue reveal">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40 C10 30 6 22 6 16 A9 9 0 0 1 24 12 A9 9 0 0 1 42 16 C42 22 38 30 24 40 Z"/></svg>
+      <h3>Mercy</h3>
+      <p>The strongest hand is the one that opens. Spare the fallen; lift the weak.</p>
+    </div>
+    <div class="virtue reveal">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34 L12 14 L20 24 L24 8 L28 24 L36 14 L40 34 Z"/><path d="M8 40 H40"/></svg>
+      <h3>Honour</h3>
+      <p>Wear your word like your crown: heavy, unbending, and never set aside.</p>
+    </div>
+    <div class="virtue reveal">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 24 C18 10 6 8 6 18 C6 26 16 28 24 24 C32 28 42 26 42 18 C42 8 30 10 24 24 Z"/><path d="M24 24 C20 32 12 38 14 40 C18 42 22 34 24 24 C26 34 30 42 34 40 C36 38 28 32 24 24 Z"/><path d="M24 14 V34"/></svg>
+      <h3>Gentleness</h3>
+      <p>Let even the butterfly feel safe in your presence. That is the rarest victory.</p>
+    </div>
+    <div class="virtue reveal">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 V36 M18 10 H30 M20 36 H28 L24 44 Z"/><circle cx="24" cy="4" r="2"/></svg>
+      <h3>Restraint</h3>
+      <p>A sword planted in the earth guards more than a sword swung in anger.</p>
+    </div>
+    <div class="virtue reveal">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 42 V22 L12 18 V12 H16 V18 L20 14 L24 6 L28 14 L32 18 V12 H36 V18 L42 22 V42 Z"/><path d="M20 42 V32 A4 4 0 0 1 28 32 V42"/></svg>
+      <h3>Devotion</h3>
+      <p>Remember the castle on the hill. Every road you walk should lead someone home.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE OATH (interactive) ============ -->
+<section id="oath" class="oath">
+  <div class="oath-bg" aria-hidden="true"></div>
+  <div class="oath-inner reveal">
+    <p class="eyebrow">Kneel, traveller</p>
+    <h2>Take the Oath</h2>
+    <p class="oath-lede">Speak your name before the meadow, and be knighted in the old way — by sunlight and by butterfly.</p>
+
+    <form id="oathForm" class="oath-form" autocomplete="off">
+      <select id="oathTitle" aria-label="Title">
+        <option>Sir</option>
+        <option>Dame</option>
+        <option selected>Knight</option>
+      </select>
+      <input id="oathName" type="text" maxlength="28" placeholder="Your name" aria-label="Your name" required>
+      <button type="submit">Knight Me</button>
+    </form>
+
+    <div id="decree" class="decree" hidden>
+      <span class="decree-seal" aria-hidden="true">⚜</span>
+      <p class="decree-small">By the light of the golden hour, it is so declared:</p>
+      <p class="decree-name" id="decreeName"></p>
+      <p class="decree-epithet" id="decreeEpithet"></p>
+      <p class="decree-small" id="decreeVow"></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="divider" aria-hidden="true"><span></span>⚜<span></span></div>
+  <p>“Strength is the gentlest hand.”</p>
+  <small>The Knight of the Meadow · forged for fun</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
